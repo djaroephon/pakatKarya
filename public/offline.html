@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PakatKarya - Mode Offline PWA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 28px;
+      padding: 44px 28px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    }
+    .icon-box {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.2), rgba(251, 191, 36, 0.2));
+      border: 1px solid #059669;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .icon-box svg {
+      width: 36px;
+      height: 36px;
+      stroke: #fbbf24;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 6px 14px;
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-box">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 001.09-.124M13 19l-3-3m0 0l-3 3m3-3v8M21 12a9 9 0 11-18 0" />
+      </svg>
+    </div>
+    <h1>Mode Offline PakatKarya PWA</h1>
+    <p>Data CV dan kemajuan belajar Anda tersimpan dengan aman secara lokal di perangkat. Sambungkan kembali internet untuk menggunakan fitur Review AI Cerdas & modul interaktif terbaru.</p>
+    <button onclick="window.location.reload()" class="btn">Muat Ulang Halaman</button>
+    <div>
+      <span class="badge">PWA Progressive Web App</span>
+    </div>
+  </div>
+</body>
+</html>

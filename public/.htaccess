@@ -1,0 +1,21 @@
+# PakatKarya cPanel Apache Configuration
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow direct access to existing files and directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback client-side routing to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# MIME Type declarations to ensure cPanel serves CSS and JS properly
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js
+  AddType application/json .json .manifest
+  AddType image/svg+xml .svg
+</IfModule>
