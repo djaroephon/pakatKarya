@@ -54,7 +54,7 @@ Berikan respons HANYA dalam format JSON valid tanpa format markdown tambahan sep
   "aiAdvice": "Saran singkat 1-2 kalimat dari HRD untuk meningkatkan poin ini"
 }`
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

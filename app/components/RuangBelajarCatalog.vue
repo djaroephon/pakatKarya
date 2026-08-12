@@ -858,7 +858,7 @@ const generateAIEducationModule = async () => {
         topic: customTopicInput.value
       })
     })
-    if (res.ok) {
+    if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
       const data = await res.json()
       if (data.success && data.module) {
         data.module.isAIGenerated = true
@@ -877,8 +877,10 @@ const generateAIEducationModule = async () => {
 
   // Direct Gemini API call fallback
   if (apiKey) {
-    try {
-      const prompt = `Anda adalah konsultan UMKM. Buatkan 1 modul edukasi & mini kuis seputar topik: "${customTopicInput.value}".
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest']
+    for (const model of modelsToTry) {
+      try {
+        const prompt = `Anda adalah konsultan UMKM. Buatkan 1 modul edukasi & mini kuis seputar topik: "${customTopicInput.value}".
 Output HANYA JSON:
 {
   "id": "ai-mod-${Date.now()}",
@@ -895,28 +897,29 @@ Output HANYA JSON:
     "explanation": "Penjelasan jawaban"
   }
 }`
-      const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      })
-      if (apiRes.ok) {
-        const apiData = await apiRes.json()
-        const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
-        if (candidateText) {
-          const cleanJsonStr = candidateText.replace(/```json/g, '').replace(/```/g, '').trim()
-          const parsed = JSON.parse(cleanJsonStr)
-          parsed.isAIGenerated = true
-          modulesList.value.unshift(parsed)
-          isAIGeneratorModalOpen.value = false
-          customTopicInput.value = ''
-          openArticleModal(parsed)
-          isGeneratingModule.value = false
-          return
+        const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        })
+        if (apiRes.ok) {
+          const apiData = await apiRes.json()
+          const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
+          if (candidateText) {
+            const cleanJsonStr = candidateText.replace(/```json/g, '').replace(/```/g, '').trim()
+            const parsed = JSON.parse(cleanJsonStr)
+            parsed.isAIGenerated = true
+            modulesList.value.unshift(parsed)
+            isAIGeneratorModalOpen.value = false
+            customTopicInput.value = ''
+            openArticleModal(parsed)
+            isGeneratingModule.value = false
+            return
+          }
         }
+      } catch (err) {
+        console.warn(`Model ${model} failed, trying next fallback model`, err)
       }
-    } catch (err) {
-      console.error('Direct Gemini API generate module failed', err)
     }
   }
 
@@ -944,7 +947,7 @@ const askAIAssistant = async (q: string) => {
         } : undefined
       })
     })
-    if (res.ok) {
+    if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
       const data = await res.json()
       if (data.success && data.answer) {
         aiAssistantAnswer.value = data.answer
@@ -958,30 +961,33 @@ const askAIAssistant = async (q: string) => {
 
   // Direct client-side Gemini API call fallback
   if (apiKey) {
-    try {
-      const prompt = `Anda adalah Asisten AI Cerdas PakatKarya (Pakar UMKM & Karir).
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest']
+    for (const model of modelsToTry) {
+      try {
+        const prompt = `Anda adalah Asisten AI Cerdas PakatKarya (Pakar UMKM & Karir).
 Pertanyaan: "${q}"
 ${activeModal.value ? `Modul: "${activeModal.value.title}"` : ''}
 
 Berikan jawaban singkat, ramah, dan solutif (2 paragraf singkat).`
 
-      const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      })
+        const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        })
 
-      if (apiRes.ok) {
-        const apiData = await apiRes.json()
-        const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
-        if (candidateText) {
-          aiAssistantAnswer.value = candidateText.trim()
-          isAIAssistantLoading.value = false
-          return
+        if (apiRes.ok) {
+          const apiData = await apiRes.json()
+          const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
+          if (candidateText) {
+            aiAssistantAnswer.value = candidateText.trim()
+            isAIAssistantLoading.value = false
+            return
+          }
         }
+      } catch (err) {
+        console.warn(`Model ${model} assistant failed, trying next model`, err)
       }
-    } catch (err) {
-      console.error('Direct Gemini assistant call failed', err)
     }
   }
 

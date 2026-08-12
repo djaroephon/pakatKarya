@@ -320,7 +320,11 @@ const handleTriggerAI = async (payload: { expIndex: number, rawText: string, job
   isAIModalOpen.value = true
   isAILoading.value = true
 
-  await fetchAIReview()
+  try {
+    await fetchAIReview()
+  } finally {
+    isAILoading.value = false
+  }
 }
 
 const fetchAIReview = async () => {
@@ -338,7 +342,7 @@ const fetchAIReview = async () => {
       })
     })
 
-    if (res.ok) {
+    if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
       const data = await res.json()
       if (data.success) {
         aiEnhancedBullets.value = data.enhancedBullets || []
@@ -350,10 +354,12 @@ const fetchAIReview = async () => {
     console.warn('Server endpoint unavailable, calling direct Gemini API client fallback', e)
   }
 
-  // Direct client-side Gemini API call fallback (guarantees AI features work on static cPanel hosting!)
+  // Direct client-side Gemini API call fallback with multi-model chain (2.5-flash -> 2.0-flash)
   if (apiKey) {
-    try {
-      const prompt = `Anda adalah seorang HRD Recruiter & ATS Expert berpengalaman. 
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest']
+    for (const model of modelsToTry) {
+      try {
+        const prompt = `Anda adalah seorang HRD Recruiter & ATS Expert berpengalaman. 
 Ubah teks mentah berikut menjadi 3 poin pengalaman kerja berstandar ATS (kata kerja aksi aktif Indonesia + estimasi metrik %).
 Teks Mentah: "${aiRawText.value}"
 Posisi: "${activeTargetJobTitle.value}"
@@ -364,43 +370,72 @@ Output HANYA JSON:
   "aiAdvice": "Saran singkat HRD"
 }`
 
-      const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+        const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+          })
         })
-      })
 
-      if (apiRes.ok) {
-        const apiData = await apiRes.json()
-        const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
-        if (candidateText) {
-          const cleanJsonStr = candidateText.replace(/```json/g, '').replace(/```/g, '').trim()
-          const parsed = JSON.parse(cleanJsonStr)
-          aiEnhancedBullets.value = parsed.enhancedBullets || []
-          aiAdvice.value = parsed.aiAdvice || 'Kalimat diselaraskan dengan kata kerja aksi ATS.'
-          return
+        if (apiRes.ok) {
+          const apiData = await apiRes.json()
+          const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
+          if (candidateText) {
+            const cleanJsonStr = candidateText.replace(/```json/g, '').replace(/```/g, '').trim()
+            const parsed = JSON.parse(cleanJsonStr)
+            aiEnhancedBullets.value = parsed.enhancedBullets || []
+            aiAdvice.value = parsed.aiAdvice || 'Kalimat diselaraskan dengan kata kerja aksi ATS.'
+            return
+          }
         }
+      } catch (err) {
+        console.warn(`Model ${model} failed, trying next fallback model`, err)
       }
-    } catch (err) {
-      console.error('Direct Gemini API call failed', err)
     }
   }
 
-  // Smart HRD Engine Fallback
-  aiEnhancedBullets.value = [
-    `Mengelola operasional harian terkait "${aiRawText.value.slice(0, 40)}" dan pelayanan dengan standar tinggi.`,
-    `Mengoptimalkan alur kerja dan integrasi sistem digital untuk meningkatkan efisiensi kas sebesar 30%.`,
-    `Menyusun rekapitulasi data harian secara terstruktur untuk memastikan pencapaian target tepat waktu.`
+  // Smart HRD Engine Fallback (guarantees results are ALWAYS shown even if API is 503 busy)
+  aiEnhancedBullets.value = generateSmartFallbackBullets(aiRawText.value, activeTargetJobTitle.value)
+  aiAdvice.value = 'Kalimat mentah telah diselaraskan dengan Aturan Standar HRD & Kata Kerja Aksi ATS (Metode STAR).'
+}
+
+function generateSmartFallbackBullets(input: string, title: string): string[] {
+  const lower = input.toLowerCase()
+  if (lower.includes('jual') || lower.includes('toko') || lower.includes('pembeli') || lower.includes('customer') || lower.includes('sales')) {
+    return [
+      `Mengelola transaksi penjualan dan pelayanan pelanggan untuk meningkatkan kepuasan konsumen hingga 95%.`,
+      `Mengoptimalkan penataan inventaris dan pencatatan kas harian dengan akurasi data 99%.`,
+      `Menjalankan strategi komunikasi produk yang berhasil mendorong pertumbuhan omset bulanan sebesar 25%.`
+    ]
+  } else if (lower.includes('sosmed') || lower.includes('instagram') || lower.includes('konten') || lower.includes('desain') || lower.includes('foto')) {
+    return [
+      `Merancang dan mengeksekusi strategi konten media sosial yang meningkatkan jangkauan organik akun sebesar 40%.`,
+      `Mengolah materi branding visual dan produk fotografi menggunakan standar profesional.`,
+      `Menganalisis performa kampanye harian untuk mengoptimalkan interaksi pengguna (engagement rate).`
+    ]
+  } else if (lower.includes('qris') || lower.includes('bayar') || lower.includes('uang') || lower.includes('kas') || lower.includes('admin')) {
+    return [
+      `Menerapkan integrasi sistem pembayaran digital QRIS untuk mempercepat proses transaksi harian sebesar 30%.`,
+      `Menyusun laporan rekapitulasi keuangan harian dan bulanan secara terstruktur dan minim risiko selisih.`,
+      `Berkoordinasi dengan tim operasional untuk memastikan kelancaran alur bisnis.`
+    ]
+  }
+  return [
+    `Mengelola dan mengeksekusi kegiatan operasional harian terkait "${input.slice(0, 45)}" dengan standar kualitas tinggi.`,
+    `Mengoptimalkan efisiensi alur kerja dan koordinasi tim, menghasilkan peningkatan produktivitas kerja sebesar 20%.`,
+    `Menyusun rekapitulasi evaluasi kerja secara berkala untuk memastikan pencapaian target kerja tepat waktu.`
   ]
-  aiAdvice.value = 'Kalimat mentah telah diselaraskan dengan Aturan Standar HRD & Kata Kerja Aksi ATS.'
 }
 
 const retriggerAI = async () => {
   isAILoading.value = true
-  await fetchAIReview()
+  try {
+    await fetchAIReview()
+  } finally {
+    isAILoading.value = false
+  }
 }
 
 const applyAIBullets = (bullets: string[]) => {
