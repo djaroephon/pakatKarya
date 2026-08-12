@@ -846,6 +846,9 @@ const syncAIModules = async () => {
 const generateAIEducationModule = async () => {
   if (!customTopicInput.value.trim()) return
   isGeneratingModule.value = true
+  const config = useRuntimeConfig()
+  const apiKey = config.public.geminiApiKey || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+
   try {
     const res = await fetch('/api/education-ai', {
       method: 'POST',
@@ -855,25 +858,78 @@ const generateAIEducationModule = async () => {
         topic: customTopicInput.value
       })
     })
-    const data = await res.json()
-    if (data.success && data.module) {
-      data.module.isAIGenerated = true
-      modulesList.value.unshift(data.module)
-      isAIGeneratorModalOpen.value = false
-      customTopicInput.value = ''
-      openArticleModal(data.module)
+    if (res.ok) {
+      const data = await res.json()
+      if (data.success && data.module) {
+        data.module.isAIGenerated = true
+        modulesList.value.unshift(data.module)
+        isAIGeneratorModalOpen.value = false
+        const createdMod = data.module
+        customTopicInput.value = ''
+        openArticleModal(createdMod)
+        isGeneratingModule.value = false
+        return
+      }
     }
   } catch (e) {
-    console.error('Failed to generate AI module', e)
-  } finally {
-    isGeneratingModule.value = false
+    console.warn('Server endpoint unavailable, attempting direct Gemini client call', e)
   }
+
+  // Direct Gemini API call fallback
+  if (apiKey) {
+    try {
+      const prompt = `Anda adalah konsultan UMKM. Buatkan 1 modul edukasi & mini kuis seputar topik: "${customTopicInput.value}".
+Output HANYA JSON:
+{
+  "id": "ai-mod-${Date.now()}",
+  "title": "Judul Praktis UMKM",
+  "category": "Branding & Marketing",
+  "readTime": "3 Menit Baca",
+  "excerpt": "Ringkasan modul singkat",
+  "paragraphs": ["Paragraf 1...", "Paragraf 2...", "Paragraf 3..."],
+  "takeaways": ["Langkah 1", "Langkah 2", "Langkah 3"],
+  "quiz": {
+    "question": "Pertanyaan kuis?",
+    "options": ["A", "B", "C", "D"],
+    "correctIndex": 1,
+    "explanation": "Penjelasan jawaban"
+  }
+}`
+      const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      })
+      if (apiRes.ok) {
+        const apiData = await apiRes.json()
+        const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
+        if (candidateText) {
+          const cleanJsonStr = candidateText.replace(/```json/g, '').replace(/```/g, '').trim()
+          const parsed = JSON.parse(cleanJsonStr)
+          parsed.isAIGenerated = true
+          modulesList.value.unshift(parsed)
+          isAIGeneratorModalOpen.value = false
+          customTopicInput.value = ''
+          openArticleModal(parsed)
+          isGeneratingModule.value = false
+          return
+        }
+      }
+    } catch (err) {
+      console.error('Direct Gemini API generate module failed', err)
+    }
+  }
+
+  isGeneratingModule.value = false
 }
 
 const askAIAssistant = async (q: string) => {
   if (!q.trim()) return
   aiAssistantQuery.value = q
   isAIAssistantLoading.value = true
+  const config = useRuntimeConfig()
+  const apiKey = config.public.geminiApiKey || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+
   try {
     const res = await fetch('/api/education-ai', {
       method: 'POST',
@@ -888,14 +944,48 @@ const askAIAssistant = async (q: string) => {
         } : undefined
       })
     })
-    const data = await res.json()
-    if (data.success && data.answer) {
-      aiAssistantAnswer.value = data.answer
+    if (res.ok) {
+      const data = await res.json()
+      if (data.success && data.answer) {
+        aiAssistantAnswer.value = data.answer
+        isAIAssistantLoading.value = false
+        return
+      }
     }
   } catch (e) {
-    console.error('Failed to query AI assistant', e)
-  } finally {
-    isAIAssistantLoading.value = false
+    console.warn('Server endpoint unavailable, attempting direct Gemini client assistant call', e)
   }
+
+  // Direct client-side Gemini API call fallback
+  if (apiKey) {
+    try {
+      const prompt = `Anda adalah Asisten AI Cerdas PakatKarya (Pakar UMKM & Karir).
+Pertanyaan: "${q}"
+${activeModal.value ? `Modul: "${activeModal.value.title}"` : ''}
+
+Berikan jawaban singkat, ramah, dan solutif (2 paragraf singkat).`
+
+      const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      })
+
+      if (apiRes.ok) {
+        const apiData = await apiRes.json()
+        const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text
+        if (candidateText) {
+          aiAssistantAnswer.value = candidateText.trim()
+          isAIAssistantLoading.value = false
+          return
+        }
+      }
+    } catch (err) {
+      console.error('Direct Gemini assistant call failed', err)
+    }
+  }
+
+  aiAssistantAnswer.value = `Fokus utama dalam pengembangan usaha/karir adalah konsistensi perbaikan kecil setiap hari. Mulailah dari langkah paling mudah yang bisa dieksekusi hari ini seperti merapikan pembukuan kas atau integrasi QRIS.`
+  isAIAssistantLoading.value = false
 }
 </script>

@@ -5,10 +5,11 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    geminiApiKey: process.env.GEMINI_API_KEY || '',
+    geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0',
     public: {
       appName: 'PakatKarya',
-      siteUrl: 'https://pakatkarya.zettia.my.id'
+      siteUrl: 'https://pakatkarya.zettia.my.id',
+      geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
     }
   },
   app: {

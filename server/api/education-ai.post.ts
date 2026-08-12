@@ -46,7 +46,7 @@ export default defineEventHandler(async (event): Promise<EducationAIResponse> =>
   const userQuestion = body?.question || ''
 
   const config = useRuntimeConfig()
-  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || ''
+  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
 
   // Attempt Gemini API call if key is available
   if (apiKey) {
