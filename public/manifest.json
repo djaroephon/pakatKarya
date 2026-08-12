@@ -1,8 +1,8 @@
 {
   "id": "https://pakatkarya.zettia.my.id/",
-  "name": "PakatKarya - CV ATS Cerdas & Ruang Belajar AI",
+  "name": "PakatKarya - CV ATS Cerdas & Ruang Belajar AI Metuah",
   "short_name": "PakatKarya",
-  "description": "Platform CV ATS Cerdas dengan Review AI & Ruang Belajar Micro-Learning UMKM.",
+  "description": "Platform CV ATS Cerdas dengan Review AI Metuah & Ruang Belajar Micro-Learning UMKM.",
   "lang": "id",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -41,9 +41,9 @@
       "url": "/?tab=builder"
     },
     {
-      "name": "Ruang Belajar AI",
-      "short_name": "Belajar AI",
-      "description": "Modul Micro-Learning & Kuis AI",
+      "name": "Ruang Belajar AI Metuah",
+      "short_name": "Belajar AI Metuah",
+      "description": "Modul Micro-Learning & Kuis AI Metuah",
       "url": "/?tab=ruang-belajar"
     },
     {

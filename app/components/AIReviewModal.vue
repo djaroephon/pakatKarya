@@ -14,9 +14,9 @@
           </div>
           <div>
             <h3 class="text-lg font-bold flex items-center gap-2">
-              Review AI Meutuah
+              Review AI Metuah
               <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">
-                AI Cerdas
+                AI Metuah
               </span>
             </h3>
             <p class="text-xs text-emerald-100">Optimalisasi Kalimat CV dengan Kata Kerja Aksi Standar HRD</p>

@@ -5,11 +5,11 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0',
+    geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDjv2COkhgeV8fXCuqmUKsyp1YCAnxcS3g',
     public: {
       appName: 'PakatKarya',
       siteUrl: 'https://pakatkarya.zettia.my.id',
-      geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+      geminiApiKey: process.env.GEMINI_API_KEY || 'AIzaSyDjv2COkhgeV8fXCuqmUKsyp1YCAnxcS3g'
     }
   },
   app: {
@@ -22,8 +22,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
-        { name: 'description', content: 'PakatKarya membantu pembuatan CV ATS terstandar HRD dengan Review AI cerdas dan modul Ruang Belajar micro-learning untuk UMKM & profesional.' },
-        { name: 'keywords', content: 'CV ATS, PakatKarya, Generator CV ATS, Review AI CV, AI Cerdas, Ruang Belajar UMKM, Cara Membuat QRIS, Branding Produk, Gemastik' },
+        { name: 'description', content: 'PakatKarya membantu pembuatan CV ATS terstandar HRD dengan Review AI Metuah dan modul Ruang Belajar micro-learning untuk UMKM & profesional.' },
+        { name: 'keywords', content: 'CV ATS, PakatKarya, Generator CV ATS, Review AI Metuah, AI Metuah, Ruang Belajar UMKM, Cara Membuat QRIS, Branding Produk, Gemastik' },
         { name: 'author', content: 'PakatKarya Team' },
         { name: 'theme-color', content: '#059669' },
 
@@ -32,7 +32,7 @@ export default defineNuxtConfig({
         { property: 'og:url', content: 'https://pakatkarya.zettia.my.id/' },
         { property: 'og:site_name', content: 'PakatKarya' },
         { property: 'og:title', content: 'PakatKarya - Platform CV ATS Cerdas & Ruang Belajar Micro-Learning' },
-        { property: 'og:description', content: 'Buat CV ATS lolos screening HRD dengan Review AI Cerdas & ikuti mini kuis bisnis UMKM di Ruang Belajar.' },
+        { property: 'og:description', content: 'Buat CV ATS lolos screening HRD dengan Review AI Metuah & ikuti mini kuis bisnis UMKM di Ruang Belajar.' },
         { property: 'og:image', content: 'https://pakatkarya.zettia.my.id/logo.png' },
         { property: 'og:locale', content: 'id_ID' },
 
@@ -40,7 +40,7 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:url', content: 'https://pakatkarya.zettia.my.id/' },
         { name: 'twitter:title', content: 'PakatKarya - CV ATS Cerdas & Ruang Belajar' },
-        { name: 'twitter:description', content: 'Buat CV ATS lolos screening HRD dengan Review AI Cerdas & ikuti mini kuis bisnis UMKM di Ruang Belajar.' },
+        { name: 'twitter:description', content: 'Buat CV ATS lolos screening HRD dengan Review AI Metuah & ikuti mini kuis bisnis UMKM di Ruang Belajar.' },
         { name: 'twitter:image', content: 'https://pakatkarya.zettia.my.id/logo.png' },
 
         // Mobile PWA Capable
@@ -75,7 +75,7 @@ export default defineNuxtConfig({
                   'price': '0',
                   'priceCurrency': 'IDR'
                 },
-                'description': 'Platform Pembuatan CV ATS Cerdas dengan Review AI & Ruang Belajar Micro-Learning UMKM.'
+                'description': 'Platform Pembuatan CV ATS Cerdas dengan Review AI Metuah & Ruang Belajar Micro-Learning UMKM.'
               },
               {
                 '@type': 'EducationalOrganization',

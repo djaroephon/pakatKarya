@@ -46,7 +46,7 @@
               <h1 class="text-base sm:text-lg font-bold">Buat CV ATS Profesional Berstandar HRD</h1>
             </div>
             <p class="text-xs text-emerald-100 max-w-xl">
-              Ketik data diri Anda di formulir sebelah kiri, perhatikan pratinjau Kanvas ATS di sebelah kanan secara real-time. Gunakan <span class="text-amber-300 font-bold">Tombol Ajaib "Review AI"</span> untuk poin otomatis!
+              Ketik data diri Anda di formulir sebelah kiri, perhatikan pratinjau Kanvas ATS di sebelah kanan secara real-time. Gunakan <span class="text-amber-300 font-bold">Tombol Ajaib "Review AI Metuah"</span> untuk poin otomatis!
             </p>
           </div>
 
@@ -329,7 +329,7 @@ const handleTriggerAI = async (payload: { expIndex: number, rawText: string, job
 
 const fetchAIReview = async () => {
   const config = useRuntimeConfig()
-  const apiKey = config.public.geminiApiKey || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+  const apiKey = config.public.geminiApiKey || 'AIzaSyDjv2COkhgeV8fXCuqmUKsyp1YCAnxcS3g'
 
   try {
     const res = await fetch('/api/review-ai', {
@@ -354,9 +354,9 @@ const fetchAIReview = async () => {
     console.warn('Server endpoint unavailable, calling direct Gemini API client fallback', e)
   }
 
-  // Direct client-side Gemini API call fallback with multi-model chain (2.5-flash -> 2.0-flash)
+  // Direct client-side Gemini API call fallback with multi-model chain
   if (apiKey) {
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest']
+    const modelsToTry = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-2.5-flash-lite']
     for (const model of modelsToTry) {
       try {
         const prompt = `Anda adalah seorang HRD Recruiter & ATS Expert berpengalaman. 

@@ -38,8 +38,8 @@ self.addEventListener('activate', (event) => {
 
 // Fetch Event - Stale-while-revalidate for assets, Network-first for pages with offline fallback
 self.addEventListener('fetch', (event) => {
-  // Ignore non-GET and API endpoints
-  if (event.request.method !== 'GET' || event.request.url.includes('/api/')) return
+  // Ignore non-GET, non-http/https, and API endpoints
+  if (event.request.method !== 'GET' || !event.request.url.startsWith('http') || event.request.url.includes('/api/')) return
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {

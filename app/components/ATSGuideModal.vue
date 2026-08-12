@@ -49,7 +49,7 @@
         <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
           <h5 class="text-xs font-bold text-amber-900">Senjata Utama PakatKarya:</h5>
           <p class="text-xs text-amber-800">
-            Gunakan **Tombol Ajaib "Review AI"** di formulir pengalaman kerja. Sistem AI Cerdas akan mengubah catatan kasar Anda menjadi kalimat berstandar STAR otomatis!
+            Gunakan **Tombol Ajaib "Review AI Metuah"** di formulir pengalaman kerja. Sistem AI Metuah akan mengubah catatan kasar Anda menjadi kalimat berstandar STAR otomatis!
           </p>
         </div>
 

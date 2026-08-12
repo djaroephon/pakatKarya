@@ -27,7 +27,7 @@
 
         <!-- Subheadline -->
         <p class="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
-          Ubah deskripsi kerja kasar Anda menjadi poin berstandar HRD menggunakan <span class="text-emerald-700 font-bold">Review AI Cerdas</span>, pantau kanvas ATS real-time, dan pelajari tutorial bisnis praktis seperti <span class="text-amber-600 font-bold">pendaftaran QRIS & branding produk</span>.
+          Ubah deskripsi kerja kasar Anda menjadi poin berstandar HRD menggunakan <span class="text-emerald-700 font-bold">Review AI Metuah</span>, pantau kanvas ATS real-time, dan pelajari tutorial bisnis praktis seperti <span class="text-amber-600 font-bold">pendaftaran QRIS & branding produk</span>.
         </p>
 
         <!-- CTA Buttons Group -->
@@ -58,7 +58,7 @@
           </div>
           <div class="flex items-center gap-2">
             <Sparkles class="w-4 h-4 text-amber-500" />
-            <span>Review AI Berbasis Sistem AI Cerdas</span>
+            <span>Review AI Berbasis Sistem AI Metuah</span>
           </div>
           <div class="flex items-center gap-2">
             <BookOpen class="w-4 h-4 text-emerald-600" />
@@ -77,7 +77,7 @@
             <div class="w-3 h-3 rounded-full bg-rose-500"></div>
             <div class="w-3 h-3 rounded-full bg-amber-500"></div>
             <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-            <span class="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline">app.pakatkarya.id — Live Split Screen & Review AI</span>
+            <span class="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline">app.pakatkarya.id — Live Split Screen & Review AI Metuah</span>
           </div>
           <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 font-bold text-[10px]">
             Mode Live Interactive
@@ -97,7 +97,7 @@
               <!-- MAGIC BUTTON HIGHLIGHT -->
               <span class="px-2.5 py-1 text-[11px] font-extrabold text-white bg-gradient-to-r from-emerald-600 to-amber-400 rounded-lg shadow-xs flex items-center gap-1">
                 <Sparkles class="w-3 h-3 text-amber-200 animate-spin-slow" />
-                Tombol Ajaib "Review AI"
+                Tombol Ajaib "Review AI Metuah"
               </span>
             </div>
 
@@ -110,7 +110,7 @@
               <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs space-y-1">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase flex items-center gap-1">
                   <CheckCircle2 class="w-3 h-3 text-emerald-600" />
-                  Hasil Review AI (Metode STAR ATS):
+                  Hasil Review AI Metuah (Metode STAR ATS):
                 </span>
                 <ul class="text-[11px] text-slate-800 space-y-1 list-disc pl-4 font-medium">
                   <li>Mengelola transaksi penjualan online dan integrasi QRIS untuk meningkatkan efisiensi kas sebesar 35%.</li>

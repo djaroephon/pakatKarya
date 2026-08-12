@@ -30,12 +30,12 @@ export default defineEventHandler(async (event): Promise<AIReviewResponse> => {
   }
 
   const config = useRuntimeConfig()
-  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || 'AIzaSyDjv2COkhgeV8fXCuqmUKsyp1YCAnxcS3g'
 
   // Attempt Gemini API call if key is available
   if (apiKey) {
     try {
-      const prompt = `Anda adalah seorang HRD Recruiter & ATS Expert berpengalaman. 
+      const prompt = `Anda adalah Metuah, seorang HRD Recruiter & ATS Expert AI berpengalaman dari PakatKarya. 
 Tugas Anda: Ubah teks mentah berikut menjadi poin-poin pengalaman kerja berstandar ATS (menggunakan kata kerja aksi Indonesia berbobot seperti Mengelola, Memimpin, Meningkatkan, Mengoptimalkan, Merancang, dan menyertakan estimasi metrik kuantitatif seperti % atau jumlah jika memungkinkan).
 
 Teks Mentah Pengguna:
@@ -51,10 +51,10 @@ Berikan respons HANYA dalam format JSON valid tanpa format markdown tambahan sep
     "Poin 3 yang menunjukkan tanggung jawab..."
   ],
   "enhancedSummary": "Ringkasan profesional 2 kalimat untuk profil CV",
-  "aiAdvice": "Saran singkat 1-2 kalimat dari HRD untuk meningkatkan poin ini"
+  "aiAdvice": "Saran singkat 1-2 kalimat dari HRD Metuah untuk meningkatkan poin ini"
 }`
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -77,7 +77,7 @@ Berikan respons HANYA dalam format JSON valid tanpa format markdown tambahan sep
             success: true,
             enhancedBullets: parsed.enhancedBullets || [],
             enhancedSummary: parsed.enhancedSummary || '',
-            aiAdvice: parsed.aiAdvice || 'Teks telah diselaraskan dengan kata kerja aksi ATS.',
+            aiAdvice: parsed.aiAdvice || 'Teks telah diselaraskan oleh AI Metuah dengan kata kerja aksi ATS.',
             source: 'gemini'
           }
         }
@@ -93,7 +93,7 @@ Berikan respons HANYA dalam format JSON valid tanpa format markdown tambahan sep
     success: true,
     enhancedBullets: bullets,
     enhancedSummary: `Profesional ${jobTitle} yang berdedikasi tinggi dengan rekam jejak dalam ${rawText.slice(0, 60)}...`,
-    aiAdvice: 'Kalimat mentah telah dikonversi menggunakan Aturan Standar HRD & Kata Kerja Aksi ATS (Metode STAR). Pasang API Key AI Cerdas di .env untuk hasil generative langsung.',
+    aiAdvice: 'Kalimat mentah telah dikonversi menggunakan Aturan Standar HRD & Kata Kerja Aksi ATS (Metode STAR). Pasang API Key AI Metuah di .env untuk hasil generative langsung.',
     source: 'smart_fallback'
   }
 })

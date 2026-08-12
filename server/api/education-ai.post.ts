@@ -46,7 +46,7 @@ export default defineEventHandler(async (event): Promise<EducationAIResponse> =>
   const userQuestion = body?.question || ''
 
   const config = useRuntimeConfig()
-  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || 'AIzaSyDkGJAde5CkdvgVlXAw-lJwbFig-vzmyy0'
+  const apiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || 'AIzaSyDjv2COkhgeV8fXCuqmUKsyp1YCAnxcS3g'
 
   // Attempt Gemini API call if key is available
   if (apiKey) {
@@ -85,7 +85,7 @@ Format output HANYA JSON valid tanpa markdown tambahan:
   }
 }`
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -113,13 +113,13 @@ Format output HANYA JSON valid tanpa markdown tambahan:
         }
       } else if (action === 'ask_assistant') {
         const contextStr = body.contextModule ? `Terkait Modul: "${body.contextModule.title}" (${body.contextModule.category})` : ''
-        const prompt = `Anda adalah Asisten AI Cerdas PakatKarya (Pakar UMKM, QRIS, Branding & Karir).
+        const prompt = `Anda adalah Metuah, Asisten AI Cerdas PakatKarya (Pakar UMKM, QRIS, Branding & Karir).
 Pertanyaan Pengguna: "${userQuestion}"
 ${contextStr}
 
 Berikan jawaban yang ramah, praktis, to the point (2-3 paragraf singkat), menggunakan bahasa Indonesia yang sopan dan memberikan solusi nyata untuk UMKM atau pencari kerja.`
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -276,7 +276,7 @@ function generateSmartAssistantFallback(question: string, contextTitle?: string)
   if (q.includes('qris') || q.includes('bayar') || q.includes('transfer')) {
     return `Untuk pembayaran digital QRIS, Anda cukup menyiapkan KTP dan foto produk/lokasi usaha. Pendaftaran gratis melalui merchant Penyelenggara Jasa Pembayaran (PJP) BI. Manfaat utamanya: transaksi dari GoPay, OVO, Dana, ShopeePay, maupun m-Banking bank mana saja langsung masuk ke 1 rekening kas Anda secara otomatis tanpa biaya potongan rumit!`
   } else if (q.includes('cv') || q.includes('ats') || q.includes('kerja') || q.includes('lamar')) {
-    return `Untuk menyusun CV ATS yang baik: gunakan format rata kiri hitam-putih tanpa tabel ganda yang kompleks. Awali setiap poin pengalaman kerja Anda dengan kata kerja aksi (seperti: Mengelola, Memimpin, Meningkatkan) dan sertakan estimasi angka persentase dampak (misal: "Meningkatkan penjualan 25%"). Anda bisa memanfaatkan fitur Review AI di PakatKarya untuk membuat poin ini otomatis!`
+    return `Untuk menyusun CV ATS yang baik: gunakan format rata kiri hitam-putih tanpa tabel ganda yang kompleks. Awali setiap poin pengalaman kerja Anda dengan kata kerja aksi (seperti: Mengelola, Memimpin, Meningkatkan) dan sertakan estimasi angka persentase dampak (misal: "Meningkatkan penjualan 25%"). Anda bisa memanfaatkan fitur Review AI Metuah di PakatKarya untuk membuat poin ini otomatis!`
   } else if (q.includes('brand') || q.includes('logo') || q.includes('kemasan') || q.includes('foto')) {
     return `Kunci sukses branding produk UMKM adalah konsistensi! Tentukan 2-3 warna khas identitas produk Anda, sertakan cerita keunikan bahan baku lokal pada kemasan, dan ambil foto produk di pagi hari (jam 8-10 pagi) dengan pencahayaan alami tanpa flash HP agar hasilnya sangat jernih dan profesional.`
   }

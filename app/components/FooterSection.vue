@@ -18,7 +18,7 @@
            
           </div>
           <p class="text-xs text-slate-400 max-w-md leading-relaxed">
-            Platform Pembuatan CV ATS & Ruang Belajar Micro-Learning Berbasis Budaya Aceh Modern & Kecerdasan Buatan (Sistem AI Cerdas).
+            Platform Pembuatan CV ATS & Ruang Belajar Micro-Learning Berbasis Budaya Aceh Modern & Kecerdasan Buatan (Sistem AI Metuah).
           </p>
         </div>
 

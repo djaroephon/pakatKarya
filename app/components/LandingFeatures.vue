@@ -14,7 +14,7 @@
         </h2>
 
         <p class="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
-          Ubah deskripsi kerja kasar Anda menjadi poin berstandar HRD menggunakan <span class="text-emerald-700 font-bold">Review AI Cerdas</span>, pantau kanvas ATS real-time, dan pelajari tutorial bisnis praktis seperti <span class="text-amber-600 font-bold">pendaftaran QRIS & branding produk</span>.
+          Ubah deskripsi kerja kasar Anda menjadi poin berstandar HRD menggunakan <span class="text-emerald-700 font-bold">Review AI Metuah</span>, pantau kanvas ATS real-time, dan pelajari tutorial bisnis praktis seperti <span class="text-amber-600 font-bold">pendaftaran QRIS & branding produk</span>.
         </p>
 
         <!-- CTA Buttons Group -->
@@ -45,7 +45,7 @@
           </div>
           <div class="flex items-center gap-2">
             <Sparkles class="w-4 h-4 text-amber-500" />
-            <span>Review AI Berbasis Sistem AI Cerdas</span>
+            <span>Review AI Berbasis Sistem AI Metuah</span>
           </div>
         </div>
       </div>
@@ -68,17 +68,17 @@
           </div>
         </div>
 
-        <!-- Feature 2: Review AI Cerdas -->
+        <!-- Feature 2: Review AI Metuah -->
         <div class="p-6 bg-slate-50 border border-slate-200/90 rounded-2xl space-y-4 hover:border-amber-300 hover:shadow-lg transition-all group">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-400 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
             <Sparkles class="w-6 h-6 text-amber-200" />
           </div>
           <div class="space-y-1.5">
             <h3 class="text-base font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
-              Tombol Ajaib "Review AI"
+              Tombol Ajaib "Review AI Metuah"
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Didukung sistem AI Cerdas untuk menyelaraskan catatan mentah pekerjaan Anda menjadi poin aksi aktif (Metode STAR).
+              Didukung sistem AI Metuah untuk menyelaraskan catatan mentah pekerjaan Anda menjadi poin aksi aktif (Metode STAR).
             </p>
           </div>
         </div>

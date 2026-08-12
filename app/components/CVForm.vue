@@ -143,7 +143,7 @@
               <Briefcase class="w-4 h-4 text-emerald-600" />
               Pengalaman Kerja & Magang
             </h3>
-            <p class="text-[11px] text-slate-500">Gunakan Tombol Ajaib "Review AI" untuk mengubah deskripsi kasar Anda menjadi poin ATS HRD!</p>
+            <p class="text-[11px] text-slate-500">Gunakan Tombol Ajaib "Review AI Metuah" untuk mengubah deskripsi kasar Anda menjadi poin ATS HRD!</p>
           </div>
           <button 
             @click="emit('add-exp')"
@@ -221,14 +221,14 @@
               <div class="flex items-center justify-between">
                 <label class="block text-xs font-bold text-slate-700">Catatan Mentah / Deskripsi Singkat Pekerjaan</label>
                 
-                <!-- TOMBOL AJAIB "REVIEW AI" (SENJATA UTAMA) -->
+                <!-- TOMBOL AJAIB "REVIEW AI METUAH" (SENJATA UTAMA) -->
                 <button
                   @click="emit('trigger-ai', { expIndex: index, rawText: exp.description || exp.bullets.join('\n'), jobTitle: exp.position || 'Profesional' })"
                   class="px-3.5 py-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-400 hover:from-emerald-700 hover:to-amber-500 shadow-md shadow-emerald-600/20 active:scale-95 rounded-xl transition-all flex items-center gap-1.5"
-                  title="Olah deskripsi kasar menjadi poin ATS HRD otomatis"
+                  title="Olah deskripsi kasar menjadi poin ATS HRD otomatis dengan AI Metuah"
                 >
                   <Sparkles class="w-3.5 h-3.5 text-amber-200 animate-pulse" />
-                  <span>Tombol Ajaib "Review AI"</span>
+                  <span>Tombol Ajaib "Review AI Metuah"</span>
                 </button>
               </div>
 
